@@ -17,7 +17,8 @@ from pathlib import Path
 
 INTERVALS_BASE_URL = "https://intervals.icu/api/v1"
 EXTERNAL_ID_PREFIX = "claude-plan-"
-PLAN_EVENTS_FILE = Path(__file__).resolve().parent.parent / "data" / "plan_events.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PLAN_EVENTS_FILE = REPO_ROOT / "data" / "plan_events.json"
 
 
 def _api_request(method, url, auth, data=None):
@@ -41,14 +42,17 @@ def _api_request(method, url, auth, data=None):
         sys.exit(1)
 
 
-def load_config():
+def load_config(athlete=None):
     config = {}
-    config_path = Path(__file__).resolve().parent.parent / ".sync_config.json"
+    config_path = REPO_ROOT / ".sync_config.json"
     if config_path.exists():
         with open(config_path) as f:
             config = json.load(f)
 
     athlete_id = config.get("athlete_id") or os.getenv("ATHLETE_ID")
+    if athlete:
+        # Coached athlete: the coach's key, the athlete's own id from athletes/<name>/athlete.json.
+        athlete_id = json.loads((REPO_ROOT / "athletes" / athlete / "athlete.json").read_text()).get("athlete_id")
     api_key = config.get("intervals_key") or os.getenv("INTERVALS_KEY")
 
     if not athlete_id or not api_key:
@@ -137,9 +141,14 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Показать events + конфликты, не отправлять")
     parser.add_argument("--clear", nargs=2, metavar=("FROM", "TO"),
                         help="Удалить наши events за период (YYYY-MM-DD YYYY-MM-DD)")
+    parser.add_argument("--athlete", metavar="NAME",
+                        help="Подопечный из athletes/NAME/: его athlete.json и data/plan_events.json")
     args = parser.parse_args()
 
-    athlete_id, auth = load_config()
+    global PLAN_EVENTS_FILE
+    if args.athlete:
+        PLAN_EVENTS_FILE = REPO_ROOT / "athletes" / args.athlete / "data" / "plan_events.json"
+    athlete_id, auth = load_config(args.athlete)
 
     if args.clear:
         clear_events(athlete_id, auth, args.clear[0], args.clear[1])
