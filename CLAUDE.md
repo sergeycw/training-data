@@ -23,6 +23,7 @@
 | `context/` | MD-файлы для AI-контекста (протокол, профиль, план) | Человек + AI |
 | `data/` | JSON-данные (снапшоты, метрики, интервалы) | sync.py автоматически + AI |
 | `scripts/` | Python-скрипты автоматизации | Человек |
+| `athletes/<имя>/` | Подопечные атлета: свои `context/` и `data/`, без ежедневного синка | AI по команде |
 
 ## Файлы
 
@@ -47,6 +48,26 @@
 | `scripts/push_plan.py` | Push plan_events.json → Intervals.icu | `--dry-run` / `--clear FROM TO` |
 | `scripts/garmin_login.py` | Разовый вход в Garmin Connect, токены в `~/.garminconnect` (вне репо) | `.venv-garmin/bin/python scripts/garmin_login.py`, пароль вводит атлет |
 | `scripts/push_gym_garmin.py` | Push `data/gym_garmin.json` → Garmin Connect: силовые с упражнениями на часы | `.venv-garmin/bin/python scripts/push_gym_garmin.py [--dry-run]`, после `push_plan.py` |
+| `scripts/sync_athlete.sh` | Снимок Intervals.icu для подопечного в `athletes/<имя>/data/` | `./scripts/sync_athlete.sh alima [--days 14]` |
+
+## Атлеты
+
+В репо два атлета. **По умолчанию речь о самом атлете** (Сергей, вело): `context/`, `data/`, ежедневный синк.
+
+**Алима** (подопечная, трейл-ультра 68 км, июнь 2027) — всё в `athletes/alima/`, если запрос про неё:
+
+| Что | Где |
+|---|---|
+| Intervals ID, цель | `athletes/alima/athlete.json` |
+| Досье, план, ресерч, библиотека | `athletes/alima/context/` |
+| Снимок данных | `athletes/alima/data/`, только по команде: `./scripts/sync_athlete.sh alima` |
+| Push плана | `python3 scripts/push_plan.py --athlete alima [--dry-run]` |
+
+- Протокол общий — `context/SECTION_11.md`. Его вело-специфику (ватты, FTP, kJ-питание) к ней не переносить, беговое брать из её `context/`
+- Данные атлетов не смешивать: выводы о Сергее — только из `data/`, об Алиме — только из `athletes/alima/data/`
+- `sync_athlete.sh` пишет всё в папку атлета через `SYNC_DATA_DIR` (локальный патч `sync.py`). Запускать `sync.py` с чужим `--athlete-id` напрямую нельзя: перезапишет `data/`
+- Активности, пришедшие в Intervals из Strava, через API недоступны (запрет Strava). Её часы должны быть подключены к Intervals напрямую
+- Ответы её анкеты — Google-таблица, ссылка в памяти проекта
 
 ## Иерархия источников данных
 

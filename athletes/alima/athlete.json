@@ -1,0 +1,7 @@
+{
+  "name": "Алима",
+  "athlete_id": null,
+  "sport": "trail running",
+  "goal": "ультра-трейл 68 км, Германия, середина июня 2027",
+  "note": "athlete_id заполнить, когда она примет sergeycw тренером в Intervals.icu (GET /api/v1/athlete/0/athlete-summary.json ключом тренера)"
+}

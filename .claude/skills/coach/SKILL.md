@@ -5,6 +5,17 @@ description: "AI cycling coach for training analysis and planning. TRIGGER when:
 
 # AI Endurance Coach — Workflow
 
+## Какой атлет
+
+По умолчанию — Сергей (вело), весь workflow ниже про него. Запрос про **Алиму** (трейл-ультра) — работать только с `athletes/alima/` (карта — `CLAUDE.md` → «Атлеты»). Check-in ниже — только для Сергея.
+
+**«План Алиме» (раз в неделю, по команде):**
+1. `./scripts/sync_athlete.sh alima` → `athletes/alima/data/latest.json` (+ `history.json`, `intervals.json`)
+2. Читать её `chat_notes`, `context/DOSSIER.md`, `context/PLAN.md` и `context/SECTION_11.md` (общие правила readiness, нагрузки, конфликта метрик)
+3. Сессии — только из её `context/WORKOUT_LIBRARY.md`. Пока библиотеки нет — сначала ресерч, не выдумывать
+4. Неделя → `athletes/alima/data/plan_events.json`, обновить её `PLAN.md`
+5. `python3 scripts/push_plan.py --athlete alima --dry-run`, затем без `--dry-run`
+
 ## Проактивный check-in (при старте разговора)
 
 При начале любого разговора в этом проекте:
