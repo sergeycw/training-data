@@ -144,7 +144,9 @@ class IntervalsSync:
         self.github_repo = github_repo
         self.debug = debug
         self.script_dir = Path(__file__).parent
-        self.data_dir = Path(__file__).resolve().parent.parent / "data"
+        # Local patch: SYNC_DATA_DIR redirects history/intervals/ftp_history for a coached athlete
+        # (scripts/sync_athlete.sh). Without it a run for another athlete reads and overwrites data/.
+        self.data_dir = Path(os.environ["SYNC_DATA_DIR"]) if os.environ.get("SYNC_DATA_DIR") else Path(__file__).resolve().parent.parent / "data"
         self.week_start_day = week_start_day if week_start_day is not None else self.WEEK_START_DAY
         self.zone_preference = zone_preference or {}  # {"run": "hr", "cycling": "power", ...}
     
