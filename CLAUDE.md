@@ -63,6 +63,7 @@
 | Досье, план, ресерч, библиотека | `athletes/alima/context/` |
 | Снимок данных | `athletes/alima/data/`, только по команде: `./scripts/sync_athlete.sh alima` |
 | Push плана | `python3 scripts/push_plan.py --athlete alima [--dry-run]` |
+| Старты в календаре (RACE_A/B/C) | `athletes/alima/data/races.json` → `python3 scripts/push_plan.py --athlete alima --file races.json`. Еженедельный `plan_events.json` их не трогает |
 
 **Илья** (муж Алимы, kapustaxvx) — `athletes/ilya/`. Своей цели нет, **его план — копия плана Алимы**:
 после её push — `python3 scripts/copy_plan.py alima ilya` и `python3 scripts/push_plan.py --athlete ilya`.

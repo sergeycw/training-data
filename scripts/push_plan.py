@@ -143,11 +143,14 @@ def main():
                         help="Удалить наши events за период (YYYY-MM-DD YYYY-MM-DD)")
     parser.add_argument("--athlete", metavar="NAME",
                         help="Подопечный из athletes/NAME/: его athlete.json и data/plan_events.json")
+    parser.add_argument("--file", metavar="NAME",
+                        help="Другой файл в той же папке data/ вместо plan_events.json, например races.json")
     args = parser.parse_args()
 
     global PLAN_EVENTS_FILE
-    if args.athlete:
-        PLAN_EVENTS_FILE = REPO_ROOT / "athletes" / args.athlete / "data" / "plan_events.json"
+    data_dir = REPO_ROOT / "athletes" / args.athlete / "data" if args.athlete else REPO_ROOT / "data"
+    # Races live in their own file: plan_events.json is rewritten every week, races persist for months.
+    PLAN_EVENTS_FILE = data_dir / (args.file or "plan_events.json")
     athlete_id, auth = load_config(args.athlete)
 
     if args.clear:
