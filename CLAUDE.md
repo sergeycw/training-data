@@ -49,10 +49,11 @@
 | `scripts/garmin_login.py` | Разовый вход в Garmin Connect, токены в `~/.garminconnect` (вне репо) | `.venv-garmin/bin/python scripts/garmin_login.py`, пароль вводит атлет |
 | `scripts/push_gym_garmin.py` | Push `data/gym_garmin.json` → Garmin Connect: силовые с упражнениями на часы | `.venv-garmin/bin/python scripts/push_gym_garmin.py [--dry-run]`, после `push_plan.py` |
 | `scripts/sync_athlete.sh` | Снимок Intervals.icu для подопечного в `athletes/<имя>/data/` | `./scripts/sync_athlete.sh alima [--days 14]` |
+| `scripts/copy_plan.py` | Копия недели одного подопечного другому (свой верх Z2 в описаниях) | `python3 scripts/copy_plan.py alima ilya`, потом `push_plan.py --athlete ilya` |
 
 ## Атлеты
 
-В репо два атлета. **По умолчанию речь о самом атлете** (Сергей, вело): `context/`, `data/`, ежедневный синк.
+В репо три атлета. **По умолчанию речь о самом атлете** (Сергей, вело): `context/`, `data/`, ежедневный синк.
 
 **Алима** (подопечная, трейл-ультра 68 км, июнь 2027) — всё в `athletes/alima/`, если запрос про неё:
 
@@ -62,6 +63,9 @@
 | Досье, план, ресерч, библиотека | `athletes/alima/context/` |
 | Снимок данных | `athletes/alima/data/`, только по команде: `./scripts/sync_athlete.sh alima` |
 | Push плана | `python3 scripts/push_plan.py --athlete alima [--dry-run]` |
+
+**Илья** (муж Алимы, kapustaxvx) — `athletes/ilya/`. Своей цели нет, **его план — копия плана Алимы**:
+после её push — `python3 scripts/copy_plan.py alima ilya` и `python3 scripts/push_plan.py --athlete ilya`.
 
 - Протокол общий — `context/SECTION_11.md`. Его вело-специфику (ватты, FTP, kJ-питание) к ней не переносить, беговое брать из её `context/`
 - Данные атлетов не смешивать: выводы о Сергее — только из `data/`, об Алиме — только из `athletes/alima/data/`

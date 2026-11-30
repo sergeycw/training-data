@@ -7,7 +7,7 @@ description: "AI cycling coach for training analysis and planning. TRIGGER when:
 
 ## Какой атлет
 
-По умолчанию — Сергей (вело), весь workflow ниже про него. Запрос про **Алиму** (трейл-ультра) — работать только с `athletes/alima/` (карта — `CLAUDE.md` → «Атлеты»). Check-in ниже — только для Сергея.
+По умолчанию — Сергей (вело), весь workflow ниже про него. Запрос про **Алиму** (трейл-ультра) — работать только с `athletes/alima/`; про **Илью** — `athletes/ilya/` (карта — `CLAUDE.md` → «Атлеты»). Check-in ниже — только для Сергея.
 
 **«План Алиме» (раз в неделю, по команде):**
 1. `./scripts/sync_athlete.sh alima` → `athletes/alima/data/latest.json` (+ `history.json`, `intervals.json`)
@@ -15,6 +15,7 @@ description: "AI cycling coach for training analysis and planning. TRIGGER when:
 3. Сессии — только из её `context/WORKOUT_LIBRARY.md`. Пока библиотеки нет — сначала ресерч, не выдумывать
 4. Неделя → `athletes/alima/data/plan_events.json`, обновить её `PLAN.md`
 5. `python3 scripts/push_plan.py --athlete alima --dry-run`, затем без `--dry-run`
+6. Илья (муж) получает тот же план: `python3 scripts/copy_plan.py alima ilya`, затем `push_plan.py --athlete ilya --dry-run` и без него
 
 ## Проактивный check-in (при старте разговора)
 
