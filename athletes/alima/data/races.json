@@ -1,0 +1,18 @@
+[
+ {
+  "category": "RACE_C",
+  "start_date_local": "2026-12-31T00:00:00",
+  "type": "Run",
+  "name": "10 км (C)",
+  "description": "Новогодняя десятка. Контрольный забег без подводки, возможно попытка sub-40.",
+  "external_id": "claude-plan-alima-race-2026-12-31"
+ },
+ {
+  "category": "RACE_B",
+  "start_date_local": "2027-02-14T00:00:00",
+  "type": "Run",
+  "name": "Полумарафон (B)",
+  "description": "Главный старт до трейлового блока, здесь нужен результат.",
+  "external_id": "claude-plan-alima-race-2027-02-14"
+ }
+]
