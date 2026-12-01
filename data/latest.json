@@ -8,63 +8,57 @@
     "readiness_decision_note": "The 'readiness_decision' block contains a pre-computed go/modify/skip recommendation with priority level (P0=safety, P1=overload, P2=fatigue, P3=green), individual signal statuses, phase-adjusted thresholds, and structured modification guidance. Use this as the baseline for pre-workout recommendations. Override with explanation in the coach note if the AI's contextual judgment disagrees.",
     "zone_preference": "default (power preferred, HR fallback)",
     "quick_stats": {
-      "total_training_hours": 13.31,
-      "total_training_formatted": "13h18m",
-      "total_activities": 8,
-      "total_tss": 624
+      "total_training_hours": 11.79,
+      "total_training_formatted": "11h47m",
+      "total_activities": 7,
+      "total_tss": 566
     }
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-11-30T13:00:12.551957",
+    "last_updated": "2026-12-01T06:15:48.193848",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.85"
   },
-  "alerts": [
-    {
-      "metric": "acwr",
-      "value": 1.36,
-      "severity": "alarm",
-      "threshold": "0.75 / 1.35",
-      "context": "ACWR 1.36 outside safe range. Injury/overreach risk elevated.",
-      "persistence_days": null,
-      "tier": 2
-    }
-  ],
+  "alerts": [],
   "readiness_decision": {
-    "recommendation": "modify",
-    "priority": 1,
+    "recommendation": "go",
+    "priority": 3,
     "signals": {
       "hrv": {
         "status": "green",
-        "value": 39.0,
-        "baseline_7d": 41.9,
-        "delta_pct": -6.9
+        "value": 44.0,
+        "baseline_7d": 41.4,
+        "delta_pct": 6.3
       },
       "rhr": {
         "status": "green",
-        "value": 48,
-        "baseline_7d": 46,
-        "delta_bpm": 2
+        "value": 46,
+        "baseline_7d": 46.3,
+        "delta_bpm": -0.3
       },
       "sleep": {
         "status": "green",
-        "hours": 8.02,
+        "hours": 7.89,
         "quality": 2
       },
       "acwr": {
-        "status": "amber",
-        "value": 1.36
+        "status": "green",
+        "value": 1.24
       },
       "ri": {
         "status": "green",
-        "value": 0.89
+        "value": 1.07
+      },
+      "tsb": {
+        "status": "green",
+        "value": 3.4
       }
     },
     "signal_summary": {
-      "green": 4,
-      "amber": 1,
+      "green": 6,
+      "amber": 0,
       "red": 0,
       "unavailable": 0
     },
@@ -75,47 +69,38 @@
       "modifier_applied": "build_loosened"
     },
     "race_week_defers": false,
-    "modification": {
-      "triggers": [
-        "acwr"
-      ],
-      "suggested_adjustments": {
-        "intensity": "reduce",
-        "volume": "reduce",
-        "cap_zone": "Z2"
-      }
-    },
-    "reason": "P1 acute overload (modify). ACWR 1.36 > 1.3.",
+    "modification": null,
+    "reason": "P3 green light. 6 green, 0 amber (threshold 3), 0 red.",
     "alarm_refs": []
   },
   "history": {
     "available": true,
     "last_generated": "2026-11-27",
-    "age_days": 3,
+    "age_days": 4,
     "total_months": 35,
     "history_confidence": "high"
   },
   "summary": {
     "period_description": "Last 7 days of training (including today)",
     "note": "Duration calculated from API moving_time field.",
-    "total_duration_decimal_hours": 13.31,
-    "total_activities": 8,
+    "total_duration_decimal_hours": 11.79,
+    "total_activities": 7,
     "by_activity_type": {
       "Ride": {
-        "duration_decimal_hours": 9.16,
-        "count": 4,
-        "tss": 457,
-        "distance_km": 180.9
+        "duration_decimal_hours": 7.05,
+        "count": 3,
+        "tss": 314,
+        "distance_km": 133.7
       },
       "VirtualRide": {
-        "duration_decimal_hours": 2.78,
-        "count": 2,
-        "tss": 155,
-        "distance_km": 73.3
+        "duration_decimal_hours": 4.13,
+        "count": 3,
+        "tss": 240,
+        "distance_km": 118.7
       },
       "WeightTraining": {
-        "duration_decimal_hours": 1.36,
-        "count": 2,
+        "duration_decimal_hours": 0.61,
+        "count": 1,
         "tss": 12,
         "distance_km": 0.0
       }
@@ -123,17 +108,17 @@
   },
   "current_status": {
     "fitness": {
-      "ctl": 79.21,
-      "atl": 74.51,
-      "tsb": 4.7,
-      "ramp_rate": 1.29,
+      "ctl": 79.35,
+      "atl": 75.91,
+      "tsb": 3.44,
+      "ramp_rate": -0.1,
       "fitness_source": "From Intervals.icu API (reflects completed workouts)"
     },
     "thresholds": {
-      "eftp": 284.0,
-      "w_prime": 23798,
+      "eftp": 283.7,
+      "w_prime": 23774,
       "w_prime_kj": 23.8,
-      "p_max": 904,
+      "p_max": 903,
       "vo2max": null,
       "sports": {
         "cycling": {
@@ -164,92 +149,92 @@
     },
     "current_metrics": {
       "weight_kg": 72.3,
-      "resting_hr": 48,
-      "hrv": 39.0,
+      "resting_hr": 46,
+      "hrv": 44.0,
       "sleep_quality": 2,
-      "sleep_hours": 8.02,
-      "sleep_formatted": "8h1m"
+      "sleep_hours": 7.89,
+      "sleep_formatted": "7h53m"
     }
   },
   "derived_metrics": {
-    "recovery_index": 0.89,
-    "hrv_baseline_7d": 41.9,
-    "rhr_baseline_7d": 46,
+    "recovery_index": 1.07,
+    "hrv_baseline_7d": 41.4,
+    "rhr_baseline_7d": 46.3,
     "hrv_baseline_28d": 44.7,
     "rhr_baseline_28d": 44.6,
-    "latest_hrv": 39.0,
-    "latest_rhr": 48,
-    "acwr": 1.36,
-    "acwr_interpretation": "caution",
-    "monotony": 1.68,
-    "monotony_interpretation": "normal (primary sport 1.66, total 1.68 inflated by multi-sport)",
+    "latest_hrv": 44.0,
+    "latest_rhr": 46,
+    "acwr": 1.24,
+    "acwr_interpretation": "optimal",
+    "monotony": 1.7,
+    "monotony_interpretation": "normal (primary sport 1.69, total 1.7 inflated by multi-sport)",
     "primary_sport": "cycling",
-    "primary_sport_monotony": 1.66,
-    "primary_sport_tss_7d": 612.0,
-    "effective_monotony": 1.66,
+    "primary_sport_monotony": 1.69,
+    "primary_sport_tss_7d": 554.0,
+    "effective_monotony": 1.69,
     "multi_sport_detected": true,
-    "strain": 1048.0,
-    "stress_tolerance": 6.2,
-    "load_recovery_ratio": 7.0,
-    "tss_7d_total": 624.0,
-    "tss_28d_total": 1841.0,
+    "strain": 962.0,
+    "stress_tolerance": 5.7,
+    "load_recovery_ratio": 5.3,
+    "tss_7d_total": 566.0,
+    "tss_28d_total": 1832.0,
     "zone_distribution_7d": {
-      "z1_hours": 5.21,
-      "z2_hours": 4.61,
-      "z3_hours": 1.4,
-      "z4_plus_hours": 1.35,
-      "total_hours": 12.57,
+      "z1_hours": 4.87,
+      "z2_hours": 4.67,
+      "z3_hours": 1.2,
+      "z4_plus_hours": 1.06,
+      "total_hours": 11.8,
       "zone_basis": "mixed"
     },
-    "grey_zone_percentage": 11.1,
+    "grey_zone_percentage": 10.2,
     "grey_zone_note": "Gray Zone % (Z3/tempo) - minimize in polarized training",
-    "quality_intensity_percentage": 10.7,
+    "quality_intensity_percentage": 9.0,
     "quality_intensity_note": "Quality Intensity % (Z4+/threshold+) - target ~20% in polarized training",
-    "polarisation_index": 0.78,
+    "polarisation_index": 0.81,
     "polarisation_note": "Easy time (Z1+Z2) / Total - target ~80% in polarized training",
     "hard_days_this_week": 3,
     "hard_days_note": "Power ladder: z3+ >= 30min, z4+ >= 10min, z5+ >= 5min, z6+ >= 2min, z7 >= 1min. HR fallback (when no power): z4+ >= 10min, z5+ >= 5min. Per Seiler 3-zone model + Foster. HR-based days flagged with intensity_basis: hr",
     "seiler_tid_7d": {
-      "z1_seconds": 35362,
-      "z2_seconds": 5038,
-      "z3_seconds": 4853,
-      "z1_pct": 78.1,
-      "z2_pct": 11.1,
-      "z3_pct": 10.7,
+      "z1_seconds": 34342,
+      "z2_seconds": 4331,
+      "z3_seconds": 3824,
+      "z1_pct": 80.8,
+      "z2_pct": 10.2,
+      "z3_pct": 9.0,
       "polarization_index": null,
       "classification": "Pyramidal",
       "zone_basis": "mixed"
     },
     "seiler_tid_7d_primary": {
-      "z1_seconds": 33158,
-      "z2_seconds": 5038,
-      "z3_seconds": 4853,
-      "z1_pct": 77.0,
-      "z2_pct": 11.7,
-      "z3_pct": 11.3,
+      "z1_seconds": 32138,
+      "z2_seconds": 4331,
+      "z3_seconds": 3824,
+      "z1_pct": 79.8,
+      "z2_pct": 10.7,
+      "z3_pct": 9.5,
       "polarization_index": null,
       "classification": "Pyramidal",
       "zone_basis": "mixed",
       "sport": "cycling"
     },
     "seiler_tid_28d": {
-      "z1_seconds": 94396,
-      "z2_seconds": 16725,
-      "z3_seconds": 15045,
-      "z1_pct": 74.8,
-      "z2_pct": 13.3,
-      "z3_pct": 11.9,
+      "z1_seconds": 96539,
+      "z2_seconds": 16476,
+      "z3_seconds": 14027,
+      "z1_pct": 76.0,
+      "z2_pct": 13.0,
+      "z3_pct": 11.0,
       "polarization_index": null,
       "classification": "Pyramidal",
       "zone_basis": "mixed"
     },
     "seiler_tid_28d_primary": {
-      "z1_seconds": 72522,
-      "z2_seconds": 10278,
-      "z3_seconds": 9056,
-      "z1_pct": 79.0,
-      "z2_pct": 11.2,
-      "z3_pct": 9.9,
+      "z1_seconds": 76136,
+      "z2_seconds": 10555,
+      "z3_seconds": 10009,
+      "z1_pct": 78.7,
+      "z2_pct": 10.9,
+      "z3_pct": 10.4,
       "polarization_index": null,
       "classification": "Pyramidal",
       "zone_basis": "mixed",
@@ -275,11 +260,11 @@
         "note": "Steady-state cycling sessions only (VI <= 1.05, VI > 0, >= 20min, power+HR data). Rising EF = improving aerobic efficiency. Compare like-for-like sessions only \u2014 EF varies with intensity. Trend compares 7d vs 28d mean (+/-0.03 = stable)."
       },
       "hrrc": {
-        "mean_hrrc_7d": 31.5,
-        "mean_hrrc_28d": 26.3,
+        "mean_hrrc_7d": 25.5,
+        "mean_hrrc_28d": 26.8,
         "qualifying_sessions_7d": 2,
         "qualifying_sessions_28d": 9,
-        "trend": "improving",
+        "trend": "stable",
         "note": "HRRc = heart rate recovery (largest 60s HR drop in bpm after exceeding threshold HR for >1 min). Higher = better parasympathetic recovery. Null when threshold not reached, recording stopped before cooldown, or no HR data. Trend: 7d mean vs 28d mean, >10% = meaningful (min 1 session/7d, 3 sessions/28d). Display only \u2014 not wired into readiness_decision signals."
       },
       "tid_comparison": {
@@ -298,20 +283,20 @@
       "completed_days": 6,
       "matched_days": 6,
       "planned_dates": [
-        "2026-11-24",
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-01"
       ],
       "completed_dates": [
-        "2026-11-24",
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-01"
       ]
     },
     "phase_detection": {
@@ -328,7 +313,7 @@
           "weeks_available": 4
         },
         "stream_2": {
-          "planned_tss_delta": 1.5,
+          "planned_tss_delta": 1.75,
           "hard_sessions_planned": 3,
           "race_proximity": null,
           "next_week_load": null,
@@ -362,17 +347,17 @@
       "benchmark_percentage": null,
       "seasonal_expected": null
     },
-    "eftp": 284.0,
-    "w_prime": 23798,
+    "eftp": 283.7,
+    "w_prime": 23774,
     "w_prime_kj": 23.8,
-    "p_max": 904,
+    "p_max": 903,
     "power_model_source": "wellness.sportInfo",
     "vo2max": null,
-    "calculation_timestamp": "2026-11-30T13:00:12.551337",
+    "calculation_timestamp": "2026-12-01T06:15:48.005312",
     "data_quality": {
       "hrv_data_points": 7,
       "rhr_data_points": 7,
-      "activities_7d": 8,
+      "activities_7d": 7,
       "activities_28d": 25,
       "planned_workouts_7d": 8,
       "ftp_history_days": {
@@ -382,6 +367,60 @@
     }
   },
   "recent_activities": [
+    {
+      "id": "i216777781",
+      "date": "2026-12-01T08:16:43",
+      "type": "VirtualRide",
+      "name": "Zwift - VO2 30\"/15\" 3x10",
+      "duration_hours": 1.35,
+      "distance_km": 45.43,
+      "tss": 85,
+      "intensity_factor": 79.29825,
+      "avg_power": 199,
+      "normalized_power": 226,
+      "avg_hr": 135,
+      "max_hr": 166,
+      "avg_cadence": 88.56002,
+      "avg_speed": 33.7,
+      "max_speed": 55.7,
+      "avg_pace": null,
+      "avg_temp": null,
+      "weather": null,
+      "humidity": null,
+      "wind_speed": null,
+      "work_kj": 966.3,
+      "calories": 924,
+      "carbs_used": 238,
+      "carbs_ingested": null,
+      "variability_index": 1.1356784,
+      "decoupling": 5.8123665,
+      "efficiency_factor": 1.674074,
+      "hrrc": 28,
+      "elevation_m": 256.0,
+      "feel": null,
+      "rpe": null,
+      "zone_distribution": {
+        "hr_zones": {
+          "z1_time": 2026,
+          "z2_time": 1179,
+          "z3_time": 330,
+          "z4_time": 793,
+          "z5_time": 447,
+          "z6_time": 69,
+          "z7_time": 0
+        },
+        "power_zones": {
+          "z1_time": 1839,
+          "z2_time": 1775,
+          "z3_time": 277,
+          "z4_time": 96,
+          "z5_time": 343,
+          "z6_time": 514,
+          "z7_time": 0
+        }
+      },
+      "has_intervals": true
+    },
     {
       "id": "i215969698",
       "date": "2026-11-29T11:05:51",
@@ -678,115 +717,9 @@
         }
       },
       "has_intervals": true
-    },
-    {
-      "id": "i214105214",
-      "date": "2026-11-24T19:00:00",
-      "type": "WeightTraining",
-      "name": "\u0417\u0430\u043b A \u2014 \u043f\u0440\u0438\u0441\u0435\u0434 (\u043d\u0435\u0434\u0435\u043b\u044f 1)",
-      "duration_hours": 0.75,
-      "distance_km": 0.0,
-      "tss": null,
-      "intensity_factor": null,
-      "avg_power": null,
-      "normalized_power": null,
-      "avg_hr": null,
-      "max_hr": null,
-      "avg_cadence": null,
-      "avg_speed": null,
-      "max_speed": null,
-      "avg_pace": null,
-      "avg_temp": null,
-      "weather": null,
-      "humidity": null,
-      "wind_speed": null,
-      "work_kj": null,
-      "calories": null,
-      "carbs_used": null,
-      "carbs_ingested": null,
-      "variability_index": null,
-      "decoupling": null,
-      "efficiency_factor": null,
-      "hrrc": null,
-      "elevation_m": null,
-      "feel": 2,
-      "rpe": 5,
-      "zone_distribution": null,
-      "has_intervals": false,
-      "description": "\u0421\u0438\u043b\u043e\u0432\u0430\u044f A, \u043d\u0435\u0434\u0435\u043b\u044f 1 \u0438\u0437 4. \u0417\u0430\u0434\u0430\u0447\u0430 \u2014 \u0442\u0435\u0445\u043d\u0438\u043a\u0430, \u043d\u0435 \u0432\u0435\u0441.\n\n**RIR 4:** \u0441\u0442\u043e\u043f, \u043a\u043e\u0433\u0434\u0430 \u0432 \u0437\u0430\u043f\u0430\u0441\u0435 \u0435\u0449\u0451 4 \u0447\u0438\u0441\u0442\u044b\u0445 \u043f\u043e\u0432\u0442\u043e\u0440\u0430. \u041d\u0438\u0447\u0435\u0433\u043e \u0434\u043e \u043e\u0442\u043a\u0430\u0437\u0430.\n\n\u041d\u0435 \u0440\u0430\u043d\u044c\u0448\u0435 \u0447\u0435\u043c \u0447\u0435\u0440\u0435\u0437 3 \u0447 \u043f\u043e\u0441\u043b\u0435 \u0443\u0442\u0440\u0435\u043d\u043d\u0435\u0433\u043e \u043f\u043e\u0440\u043e\u0433\u0430. \u0412\u0435\u0441\u0430 \u2014 \u0441\u0442\u0430\u0440\u0442\u043e\u0432\u044b\u0435 \u043e\u0440\u0438\u0435\u043d\u0442\u0438\u0440\u044b, \u043f\u0440\u0430\u0432\u044c \u043f\u043e RIR.\n\n**\u0420\u0430\u0437\u043c\u0438\u043d\u043a\u0430 8\u201310 \u043c\u0438\u043d**\n\n\u2022 5 \u043c\u0438\u043d \u0432\u0435\u043b\u043e \u0438\u043b\u0438 \u0433\u0440\u0435\u0431\u043b\u044f \u043b\u0435\u0433\u043a\u043e\n\n\u2022 10 \u043f\u0440\u0438\u0441\u0435\u0434\u0430\u043d\u0438\u0439 \u0431\u0435\u0437 \u0432\u0435\u0441\u0430\n\n\u2022 10 \u043d\u0430\u043a\u043b\u043e\u043d\u043e\u0432 \u0441 \u043f\u0440\u044f\u043c\u043e\u0439 \u0441\u043f\u0438\u043d\u043e\u0439, \u0440\u0443\u043a\u0438 \u043d\u0430 \u0431\u0451\u0434\u0440\u0430\u0445\n\n**1. \u0413\u043e\u0431\u043b\u0435\u0442-\u043f\u0440\u0438\u0441\u0435\u0434 \u2014 2 \u00d7 10\u201312, \u043e\u0442\u0434\u044b\u0445 90 \u0441**\n\n\u0413\u0430\u043d\u0442\u0435\u043b\u044c 12\u201316 \u043a\u0433 \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u043e \u0443 \u0433\u0440\u0443\u0434\u0438. \u0420\u0430\u0437\u043c\u0438\u043d\u043e\u0447\u043d\u044b\u0435: 6\u20138 \u043a\u0433 \u00d7 8, 10 \u043a\u0433 \u00d7 6.\n\n\u2022 \u0421\u0442\u043e\u043f\u044b \u0447\u0443\u0442\u044c \u0448\u0438\u0440\u0435 \u043f\u043b\u0435\u0447, \u043d\u043e\u0441\u043a\u0438 \u0447\u0443\u0442\u044c \u0432\u0440\u043e\u0437\u044c\n\n\u2022 \u0422\u0430\u0437 \u0432\u043d\u0438\u0437 \u043c\u0435\u0436\u0434\u0443 \u043f\u044f\u0442\u043e\u043a, \u043b\u043e\u043a\u0442\u0438 \u0432\u043d\u0443\u0442\u0440\u0438 \u043a\u043e\u043b\u0435\u043d\u0435\u0439, \u0433\u0440\u0443\u0434\u044c \u0432\u0432\u0435\u0440\u0445\n\n\u2022 \u041f\u044f\u0442\u043a\u0438 \u043d\u0430 \u043f\u043e\u043b\u0443, \u0432\u0441\u0442\u0430\u0442\u044c \u0447\u0435\u0440\u0435\u0437 \u0432\u0441\u044e \u0441\u0442\u043e\u043f\u0443\n\nhttps://musclewiki.com/exercise/dumbbell-goblet-squat\n\n**2. \u0420\u0443\u043c\u044b\u043d\u0441\u043a\u0430\u044f \u0442\u044f\u0433\u0430, \u0433\u0430\u043d\u0442\u0435\u043b\u0438 \u2014 2 \u00d7 10, \u043e\u0442\u0434\u044b\u0445 90 \u0441**\n\n\u0414\u0432\u0435 \u0433\u0430\u043d\u0442\u0435\u043b\u0438 \u043f\u043e 10\u201314 \u043a\u0433.\n\n\u2022 \u041a\u043e\u043b\u0435\u043d\u0438 \u0447\u0443\u0442\u044c \u0441\u043e\u0433\u043d\u0443\u0442\u044b \u0438 \u043d\u0435 \u0434\u0432\u0438\u0433\u0430\u044e\u0442\u0441\u044f\n\n\u2022 \u0422\u0430\u0437 \u043d\u0430\u0437\u0430\u0434, \u0433\u0430\u043d\u0442\u0435\u043b\u0438 \u0441\u043a\u043e\u043b\u044c\u0437\u044f\u0442 \u043f\u043e \u0431\u0451\u0434\u0440\u0430\u043c\n\n\u2022 \u0412\u043d\u0438\u0437 \u0434\u043e \u043d\u0430\u0442\u044f\u0436\u0435\u043d\u0438\u044f \u0437\u0430\u0434\u043d\u0435\u0439 \u043f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u0438 \u0431\u0435\u0434\u0440\u0430, \u043e\u0431\u044b\u0447\u043d\u043e \u0447\u0443\u0442\u044c \u043d\u0438\u0436\u0435 \u043a\u043e\u043b\u0435\u043d\u0430\n\n\u2022 \u0421\u043f\u0438\u043d\u0430 \u043f\u0440\u044f\u043c\u0430\u044f \u0432\u0441\u0451 \u0432\u0440\u0435\u043c\u044f\n\n\u2022 \u0412\u0432\u0435\u0440\u0445 \u2014 \u0442\u0430\u0437 \u0432\u043f\u0435\u0440\u0451\u0434, \u0431\u0435\u0437 \u043f\u0440\u043e\u0433\u0438\u0431\u0430 \u043d\u0430\u0437\u0430\u0434\n\nhttps://musclewiki.com/exercise/dumbbell-romanian-deadlift\n\n**3. \u0416\u0438\u043c \u043d\u043e\u0433\u0430\u043c\u0438 \u043e\u0434\u043d\u043e\u0439 \u043d\u043e\u0433\u043e\u0439 \u2014 2 \u00d7 10 \u043d\u0430 \u043a\u0430\u0436\u0434\u0443\u044e, \u043e\u0442\u0434\u044b\u0445 90 \u0441**\n\n\u041f\u0443\u0441\u0442\u0430\u044f \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0438\u043b\u0438 +10\u201320 \u043a\u0433.\n\n\u2022 \u0421\u0442\u043e\u043f\u0430 \u043f\u043e \u0446\u0435\u043d\u0442\u0440\u0443 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b, \u043a\u043e\u043b\u0435\u043d\u043e \u0441\u043c\u043e\u0442\u0440\u0438\u0442 \u0442\u0443\u0434\u0430 \u0436\u0435, \u043a\u0443\u0434\u0430 \u043d\u043e\u0441\u043e\u043a\n\n\u2022 \u0412\u043d\u0438\u0437, \u043f\u043e\u043a\u0430 \u0442\u0430\u0437 \u043d\u0435 \u043d\u0430\u0447\u0430\u043b \u043e\u0442\u0440\u044b\u0432\u0430\u0442\u044c\u0441\u044f \u043e\u0442 \u0441\u043f\u0438\u043d\u043a\u0438\n\n\u2022 \u0412\u0432\u0435\u0440\u0445 \u2014 \u043a\u043e\u043b\u0435\u043d\u043e \u043d\u0435 \u0432\u044b\u043f\u0440\u044f\u043c\u043b\u044f\u0442\u044c \u0432 \u0437\u0430\u043c\u043e\u043a\n\nhttps://musclewiki.com/exercise/machine-single-leg-leg-press\n\n**4. \u041f\u043e\u0434\u044a\u0451\u043c \u043d\u0430 \u043d\u043e\u0441\u043a\u0438 \u0441\u0442\u043e\u044f \u2014 2 \u00d7 12, RIR 3, \u043e\u0442\u0434\u044b\u0445 60 \u0441**\n\n\u0422\u0440\u0435\u043d\u0430\u0436\u0451\u0440 \u0438\u043b\u0438 \u0433\u0430\u043d\u0442\u0435\u043b\u0438 2 \u00d7 12\u201316 \u043a\u0433 \u043d\u0430 \u0441\u0442\u0443\u043f\u0435\u043d\u044c\u043a\u0435 \u0438\u043b\u0438 \u0431\u043b\u0438\u043d\u0435.\n\n\u2022 \u0412\u043d\u0438\u0437 \u0434\u043e \u0440\u0430\u0441\u0442\u044f\u0436\u0435\u043d\u0438\u044f \u0438\u043a\u0440\u044b, \u043f\u0430\u0443\u0437\u0430 1 \u0441\n\n\u2022 \u0412\u0432\u0435\u0440\u0445 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e, \u043f\u0430\u0443\u0437\u0430 1 \u0441\n\n\u2022 \u041a\u043e\u043b\u0435\u043d\u0438 \u043f\u0440\u044f\u043c\u044b\u0435, \u0431\u0435\u0437 \u043f\u0440\u0443\u0436\u0438\u043d\u043a\u0438\n\n\u0422\u0440\u0435\u043d\u0430\u0436\u0451\u0440: https://musclewiki.com/exercise/machine-standing-calf-raises\n\n\u0413\u0430\u043d\u0442\u0435\u043b\u0438: https://musclewiki.com/exercise/dumbbell-calf-raise\n\n**5. \u041f\u0430\u043b\u043b\u043e\u0444-\u043f\u0440\u0435\u0441\u0441 \u2014 2 \u00d7 10 \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0443, \u043e\u0442\u0434\u044b\u0445 45 \u0441**\n\n\u041f\u043e\u0434\u043e\u0439\u0434\u0451\u0442 \u043b\u044e\u0431\u043e\u0439 \u0431\u043b\u043e\u043a \u0441 \u0442\u0440\u043e\u0441\u043e\u043c: \u043a\u0440\u043e\u0441\u0441\u043e\u0432\u0435\u0440, \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u0440\u0430\u043c\u0430, \u0431\u043b\u043e\u043a \u0441 \u0440\u0435\u0433\u0443\u043b\u0438\u0440\u0443\u0435\u043c\u043e\u0439 \u0432\u044b\u0441\u043e\u0442\u043e\u0439. \u041d\u0443\u0436\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0440\u0443\u0447\u043a\u0430 \u043d\u0430 \u0432\u044b\u0441\u043e\u0442\u0435 \u0433\u0440\u0443\u0434\u0438. 5\u201310 \u043a\u0433.\n\n\u2022 \u0421\u0442\u043e\u0438\u0448\u044c \u0431\u043e\u043a\u043e\u043c \u043a \u0431\u043b\u043e\u043a\u0443, \u0440\u0443\u0447\u043a\u0430 \u0443 \u0433\u0440\u0443\u0434\u0438 \u0434\u0432\u0443\u043c\u044f \u0440\u0443\u043a\u0430\u043c\u0438, \u0448\u0430\u0433 \u043e\u0442 \u0441\u0442\u043e\u0439\u043a\u0438\n\n\u2022 \u0412\u044b\u0436\u0430\u0442\u044c \u0440\u0443\u043a\u0438 \u0432\u043f\u0435\u0440\u0451\u0434, \u0434\u0435\u0440\u0436\u0430\u0442\u044c 2 \u0441, \u0432\u0435\u0440\u043d\u0443\u0442\u044c\n\n\u2022 \u041a\u043e\u0440\u043f\u0443\u0441 \u043d\u0435 \u043f\u043e\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044f\n\nhttps://musclewiki.com/exercise/cable-pallof-press\n\n\u041d\u0435\u0442 \u0442\u0440\u043e\u0441\u0430, \u0435\u0441\u0442\u044c \u0440\u0435\u0437\u0438\u043d\u043a\u0430 \u2014 \u0442\u043e \u0436\u0435 \u0441 \u0440\u0435\u0437\u0438\u043d\u043a\u043e\u0439, \u043f\u0440\u0438\u0432\u044f\u0437\u0430\u043d\u043d\u043e\u0439 \u043a \u0441\u0442\u043e\u0439\u043a\u0435 \u043d\u0430 \u0432\u044b\u0441\u043e\u0442\u0435 \u0433\u0440\u0443\u0434\u0438: https://musclewiki.com/exercise/band-pallof-press\n\n**\u041d\u0435\u0442 \u043d\u0438 \u0442\u0440\u043e\u0441\u0430, \u043d\u0438 \u0440\u0435\u0437\u0438\u043d\u043a\u0438 \u2014 \u00ab\u043c\u0451\u0440\u0442\u0432\u044b\u0439 \u0436\u0443\u043a\u00bb, 2 \u00d7 8 \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0443, \u043e\u0442\u0434\u044b\u0445 45 \u0441**\n\n\u2022 \u041b\u0451\u0436\u0430 \u043d\u0430 \u0441\u043f\u0438\u043d\u0435, \u0440\u0443\u043a\u0438 \u0432\u0432\u0435\u0440\u0445, \u043a\u043e\u043b\u0435\u043d\u0438 \u043d\u0430\u0434 \u0442\u0430\u0437\u043e\u043c \u043f\u043e\u0434 90\u00b0\n\n\u2022 \u041f\u043e\u044f\u0441\u043d\u0438\u0446\u0430 \u043f\u0440\u0438\u0436\u0430\u0442\u0430 \u043a \u043f\u043e\u043b\u0443 \u0432\u0441\u0451 \u0432\u0440\u0435\u043c\u044f\n\n\u2022 \u041c\u0435\u0434\u043b\u0435\u043d\u043d\u043e \u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u043f\u0440\u0430\u0432\u0443\u044e \u0440\u0443\u043a\u0443 \u0437\u0430 \u0433\u043e\u043b\u043e\u0432\u0443 \u0438 \u043b\u0435\u0432\u0443\u044e \u043d\u043e\u0433\u0443 \u043a \u043f\u043e\u043b\u0443, \u0432\u0435\u0440\u043d\u0443\u0442\u044c, \u0441\u043c\u0435\u043d\u0438\u0442\u044c \u0441\u0442\u043e\u0440\u043e\u043d\u0443\n\nhttps://musclewiki.com/exercise/dead-bug\n\n**\u041f\u043e\u0441\u043b\u0435**\n\n\u2022 \u0411\u043e\u043b\u044c \u0432 \u0441\u0443\u0441\u0442\u0430\u0432\u0435 \u2014 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u0435 \u0441\u0442\u043e\u043f. \u0416\u0436\u0435\u043d\u0438\u0435 \u0432 \u043c\u044b\u0448\u0446\u0435 \u2014 \u043d\u043e\u0440\u043c\u0430\n\n\u2022 \u0417\u0430\u043f\u0438\u0441\u0430\u0442\u044c \u0432\u0435\u0441\u0430 \u043f\u043e \u043a\u0430\u0436\u0434\u043e\u043c\u0443 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044e\n\n\u2022 \u0423\u0436\u0438\u043d \u0441 \u0431\u0435\u043b\u043a\u043e\u043c \u0438 \u0443\u0433\u043b\u0435\u0432\u043e\u0434\u0430\u043c\u0438\n\n\u2022 \u0417\u0430\u0432\u0442\u0440\u0430 \u043a\u0440\u0435\u043f\u0430\u0442\u0443\u0440\u0430 \u2014 \u043d\u043e\u0440\u043c\u0430, \u0441\u0440\u0435\u0434\u0430 \u043b\u0451\u0433\u043a\u0430\u044f"
-    },
-    {
-      "id": "i213953937",
-      "date": "2026-11-24T08:45:50",
-      "type": "Ride",
-      "name": "Training Session",
-      "duration_hours": 2.11,
-      "distance_km": 47.24,
-      "tss": 143,
-      "intensity_factor": 82.25256,
-      "avg_power": 181,
-      "normalized_power": 241,
-      "avg_hr": 129,
-      "max_hr": 169,
-      "avg_cadence": 78.10509,
-      "avg_speed": 22.4,
-      "max_speed": 73.4,
-      "avg_pace": null,
-      "avg_temp": 10.403077,
-      "weather": null,
-      "humidity": null,
-      "wind_speed": null,
-      "work_kj": 1379.6,
-      "calories": 1558,
-      "carbs_used": 376,
-      "carbs_ingested": null,
-      "variability_index": 1.3314917,
-      "decoupling": 28.581245,
-      "efficiency_factor": 1.8682171,
-      "hrrc": 40,
-      "elevation_m": 1108.0,
-      "feel": 2,
-      "rpe": 7,
-      "zone_distribution": {
-        "hr_zones": {
-          "z1_time": 3632,
-          "z2_time": 1695,
-          "z3_time": 471,
-          "z4_time": 582,
-          "z5_time": 582,
-          "z6_time": 632,
-          "z7_time": 6
-        },
-        "power_zones": {
-          "z1_time": 3074,
-          "z2_time": 1560,
-          "z3_time": 984,
-          "z4_time": 1087,
-          "z5_time": 698,
-          "z6_time": 164,
-          "z7_time": 33
-        }
-      },
-      "has_intervals": true
     }
   ],
   "wellness_data": [
-    {
-      "date": "2026-11-24",
-      "weight_kg": null,
-      "resting_hr": 44,
-      "hrv_rmssd": 47.0,
-      "hrv_sdnn": null,
-      "sleep_hours": 7.35,
-      "sleep_formatted": "7h21m",
-      "sleep_quality": 2,
-      "sleep_score": 83.0,
-      "mental_energy": null,
-      "fatigue": null,
-      "soreness": null,
-      "avg_sleeping_hr": null,
-      "vo2max": null
-    },
     {
       "date": "2026-11-25",
       "weight_kg": null,
@@ -877,6 +810,22 @@
       "sleep_formatted": "8h1m",
       "sleep_quality": 2,
       "sleep_score": 80.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": null
+    },
+    {
+      "date": "2026-12-01",
+      "weight_kg": null,
+      "resting_hr": 46,
+      "hrv_rmssd": 44.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 7.89,
+      "sleep_formatted": "7h53m",
+      "sleep_quality": 2,
+      "sleep_score": 85.0,
       "mental_energy": null,
       "fatigue": null,
       "soreness": null,
@@ -983,12 +932,12 @@
     "bail_no_match": 3
   },
   "weekly_summary": {
-    "total_training_hours": 13.31,
-    "total_training_formatted": "13h18m",
-    "total_tss": 624,
-    "activities_count": 8,
-    "avg_hrv": 41.9,
-    "avg_resting_hr": 46.0
+    "total_training_hours": 11.79,
+    "total_training_formatted": "11h47m",
+    "total_tss": 566,
+    "activities_count": 7,
+    "avg_hrv": 41.4,
+    "avg_resting_hr": 46.3
   },
   "race_calendar": {
     "next_race": null,
