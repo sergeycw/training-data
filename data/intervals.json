@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:56:42.145288",
+  "generated_at": "2026-12-04T22:50:14.526530",
   "version": "3.85",
   "scan_hours": 168,
   "retention_days": 7,
@@ -1272,6 +1272,58 @@
           "zone": 1,
           "training_load": 1.0788851,
           "decoupling": -1.2701771
+        }
+      ]
+    },
+    {
+      "activity_id": "i218059063",
+      "date": "2026-12-04",
+      "type": "VirtualRide",
+      "name": "Zwift - Z1-Z2 1:30",
+      "interval_summary": [
+        "1x 10m56s 146w",
+        "1x 1h11m 178w",
+        "1x 11m17s 70w"
+      ],
+      "intervals": [
+        {
+          "type": "WORK",
+          "label": "656s@146w71rpm",
+          "duration_secs": 656,
+          "avg_power": 146,
+          "max_power": 254,
+          "avg_hr": 105,
+          "max_hr": 118,
+          "avg_cadence": 70.8806,
+          "zone": 1,
+          "training_load": 4.6014156,
+          "decoupling": -5.7415557
+        },
+        {
+          "type": "WORK",
+          "label": "4268s@178w82rpm",
+          "duration_secs": 4268,
+          "avg_power": 178,
+          "max_power": 364,
+          "avg_hr": 118,
+          "max_hr": 130,
+          "avg_cadence": 82.014496,
+          "zone": 2,
+          "training_load": 46.087494,
+          "decoupling": -0.30955818
+        },
+        {
+          "type": "WORK",
+          "label": "677s@70w37rpm",
+          "duration_secs": 677,
+          "avg_power": 70,
+          "max_power": 280,
+          "avg_hr": 106,
+          "max_hr": 119,
+          "avg_cadence": 37.37223,
+          "zone": 1,
+          "training_load": 4.0833335,
+          "decoupling": 100.0
         }
       ]
     }
