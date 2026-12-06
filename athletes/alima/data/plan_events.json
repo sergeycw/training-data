@@ -17,6 +17,15 @@
  },
  {
   "category": "WORKOUT",
+  "start_date_local": "2026-12-09T20:30:00",
+  "type": "Workout",
+  "name": "Голеностоп 10 мин",
+  "description": "10 мин дома, после бега.\n\n**1. Баланс на одной ноге — 3 × 30 с на каждую ногу**\n• Колено мягкое, таз ровный. Легко — закрой глаза, потом встань на подушку\nhttps://musclewiki.com/exercise/balance-2-single-leg\n\n**2. Подъём на носок одной ноги — 2 × 12 на ногу**\n• Вверх 1 с, вниз медленно 2–3 с\nhttps://musclewiki.com/exercise/bodyweight-single-leg-calf-raise\n\nБоль в голеностопе — стоп.",
+  "moving_time": 600,
+  "external_id": "claude-plan-alima-2026-12-09-ankle"
+ },
+ {
+  "category": "WORKOUT",
   "start_date_local": "2026-12-10T00:00:00",
   "type": "Run",
   "name": "Отрезки 8-10×400 м",
@@ -47,6 +56,15 @@
   "name": "Лёгкий 60-70 мин",
   "description": "Лёгкий бег по ровному, 60-70 мин, пульс до 152 (Z2), говорить можно полными фразами. Вчера был первый зал: если ноги болят — 60 мин и спокойно.\n\n- 60m Z2 HR",
   "external_id": "claude-plan-alima-2026-12-12"
+ },
+ {
+  "category": "WORKOUT",
+  "start_date_local": "2026-12-12T20:30:00",
+  "type": "Workout",
+  "name": "Голеностоп 10 мин",
+  "description": "10 мин дома, после бега.\n\n**1. Баланс на одной ноге — 3 × 30 с на каждую ногу**\n• Колено мягкое, таз ровный. Легко — закрой глаза, потом встань на подушку\nhttps://musclewiki.com/exercise/balance-2-single-leg\n\n**2. Подъём на носок одной ноги — 2 × 12 на ногу**\n• Вверх 1 с, вниз медленно 2–3 с\nhttps://musclewiki.com/exercise/bodyweight-single-leg-calf-raise\n\nБоль в голеностопе — стоп.",
+  "moving_time": 600,
+  "external_id": "claude-plan-alima-2026-12-12-ankle"
  },
  {
   "category": "WORKOUT",
