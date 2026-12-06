@@ -27,7 +27,7 @@
   "category": "WORKOUT",
   "start_date_local": "2026-12-11T00:00:00",
   "type": "Ride",
-  "name": "Сайклинг 1 ч",
+  "name": "Сайклинг 1 ч (опционально)",
   "description": "Бега сегодня нет. Сайклинг 1 ч в своём темпе, вечером после него зал.\n\n- 60m Z2 HR",
   "external_id": "claude-plan-alima-2026-12-11"
  },
