@@ -11,9 +11,10 @@
   "category": "WORKOUT",
   "start_date_local": "2026-12-09T00:00:00",
   "type": "Run",
-  "name": "Лёгкий 50-60 мин",
-  "description": "Лёгкий бег по ровному, 50-60 мин по самочувствию. Темп не важен: пульс до 156 (Z2), говорить можно полными фразами.\n\n- 50m Z2 HR",
-  "external_id": "claude-plan-alima-2026-12-09"
+  "name": "Лёгкий 50 мин",
+  "description": "Лёгкий бег 50 мин, как тебе комфортно.\n\n- 50m",
+  "external_id": "claude-plan-alima-2026-12-09",
+  "moving_time": 3000
  },
  {
   "category": "WORKOUT",
