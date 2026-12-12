@@ -5,6 +5,7 @@
 ## Скилл coach и протокол
 
 Любой разговор в этом проекте — тренерский, поэтому workflow берёшь из скилла `coach` (`.claude/skills/coach/SKILL.md`).
+Запись недели в календарь (тексты карточек, проверка, превью, push, копия Илье) — скилл `workout-publish` (`.claude/skills/workout-publish/`): coach решает, что делать, workout-publish — как это записать и отправить.
 
 Тренерская рекомендация опирается на `context/SECTION_11.md`: протокол — авторитет проекта по тренерской логике (иерархия источников ниже), общие знания о тренировках его не заменяют.
 
@@ -32,7 +33,7 @@
 | `data/intervals.json` | Per-interval данные для структурированных тренировок (7 дней) | Анализ интервалов: compliance, pacing, cardiac drift |
 | `data/ftp_history.json` | История изменений FTP (indoor/outdoor) | Benchmark Index, прогресс FTP |
 | `data/session_feedback.json` | RPE и субъективные ощущения после quality sessions | Контекст субъективной нагрузки |
-| `data/plan_events.json` | Events для push в Intervals.icu календарь | Генерируется AI при создании/обновлении плана |
+| `data/plan_events.json` | Events для push в Intervals.icu календарь | Пишет скилл `workout-publish`, перед push — `scripts/check_text.py` |
 | `data/gym_garmin.json` | Структура силовых для Garmin (упражнения из каталога Garmin, подходы, веса) | Генерируется AI вместе с залом в `plan_events.json` |
 | `context/DOSSIER.md` | Профиль атлета: зоны, цели, оборудование, расписание | Контекст для персонализации |
 | `context/SECTION_11.md` | Полный протокол: правила, пороги, фреймворки | **Авторитетный источник** тренерской логики |
@@ -44,6 +45,7 @@
 | `section11/` | Апстрим-репо протокола (CrankAddict/section-11), не в git | Обновление протокола: `python3 scripts/sync.py --update` |
 | `scripts/sync.py` | Синк данных из Intervals.icu | Автоматизация |
 | `scripts/push_plan.py` | Push plan_events.json → Intervals.icu | `--dry-run` / `--clear FROM TO` |
+| `scripts/check_text.py` | Проверка текстов карточек в plan_events.json: кухня харнесса, капс, «Зачем», верх Z2 из athlete.json, род | `python3 scripts/check_text.py [--athlete alima]`, ERR блокирует push |
 | `scripts/garmin_login.py` | Разовый вход в Garmin Connect, токены в `~/.garminconnect` (вне репо) | `.venv-garmin/bin/python scripts/garmin_login.py`, пароль вводит атлет |
 | `scripts/push_gym_garmin.py` | Push `data/gym_garmin.json` → Garmin Connect: силовые с упражнениями на часы | `.venv-garmin/bin/python scripts/push_gym_garmin.py [--dry-run]`, после `push_plan.py` |
 | `scripts/sync_athlete.sh` | Снимок Intervals.icu для подопечного в `athletes/<имя>/data/` | `./scripts/sync_athlete.sh alima [--days 14]` |
@@ -124,6 +126,7 @@
 | Правило И workflow | Правило → CLAUDE.md ("читай SECTION_11"). Workflow → SKILL.md ("в каком порядке") |
 | Профиль обновился | Статика (FTP, зоны) → `context/DOSSIER.md`. Динамика (CTL, W/kg) → только `data/latest.json` |
 | Новый формат ответа | `SKILL.md` → "Форматы ответов" |
+| Поправка к тексту карточки в календаре | `.claude/skills/workout-publish/reference/style.md` с датой и причиной |
 | Ошибка тренера | `memory/feedback_*.md` с Why + How to apply |
 | "Запомни" от пользователя | `memory/` (тип по содержанию: user/feedback/project/reference) |
 | Temporal note ("сейчас deload") | `context/PLAN.md` заметки, НЕ CLAUDE.md |

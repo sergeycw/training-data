@@ -1,6 +1,6 @@
 ---
 name: coach
-description: "AI cycling coach for training analysis and planning. TRIGGER when: user asks about today's workout, training readiness, recovery status, weekly plan, post-workout analysis, interval compliance, FTP progress, CTL/ATL/TSB, deload, periodization, training zones, or any cycling training question. Also trigger when user shares workout results or asks 'как прошла тренировка', 'что сегодня делать', 'readiness', 'план на неделю'. Also trigger PROACTIVELY at conversation start to check for quality sessions in last 48h without RPE feedback logged. DO NOT TRIGGER for: code changes to sync.py, JSON schema questions, GitHub Actions debugging."
+description: "AI cycling coach for training analysis and planning. TRIGGER when: user asks about today's workout, training readiness, recovery status, weekly plan, post-workout analysis, interval compliance, FTP progress, CTL/ATL/TSB, deload, periodization, training zones, or any cycling training question. Also trigger when user shares workout results or asks 'как прошла тренировка', 'что сегодня делать', 'readiness', 'план на неделю'. Also trigger PROACTIVELY at conversation start to check for quality sessions in last 48h without RPE feedback logged. DO NOT TRIGGER for: code changes to sync.py, JSON schema questions, GitHub Actions debugging. Writing and pushing calendar events, workout texts, copying a plan to Ilya → workout-publish."
 ---
 
 # AI Endurance Coach — Workflow
@@ -13,9 +13,7 @@ description: "AI cycling coach for training analysis and planning. TRIGGER when:
 1. `./scripts/sync_athlete.sh alima` → `athletes/alima/data/latest.json` (+ `history.json`, `intervals.json`)
 2. Читать её `chat_notes`, `context/DOSSIER.md`, `context/PLAN.md` и `context/SECTION_11.md` (общие правила readiness, нагрузки, конфликта метрик)
 3. Сессии — только из её `context/WORKOUT_LIBRARY.md`. Пока библиотеки нет — сначала ресерч, не выдумывать
-4. Неделя → `athletes/alima/data/plan_events.json`, обновить её `PLAN.md`
-5. `python3 scripts/push_plan.py --athlete alima --dry-run`, затем без `--dry-run`
-6. Илья (муж) получает тот же план: `python3 scripts/copy_plan.py alima ilya`, затем `push_plan.py --athlete ilya --dry-run` и без него
+4. Неделю записать, проверить и отправить ей, потом копией Илье (муж) — скилл `workout-publish`
 
 ## Проактивный check-in (при старте разговора)
 
@@ -187,11 +185,9 @@ git pull --quiet
 3. Long ride — структура с вставками
 4. Заметки тренера (фокус, на что внимание, прогрессия vs прошлая неделя)
 
-### Phase 6 — Push
+### Phase 6 — Публикация
 
-1. Генерация `data/plan_events.json` (синтаксис см. ниже)
-2. Обновление `context/PLAN.md` (удалить прошедшие недели, добавить новую, ISO week)
-3. Предложить push → `python scripts/push_plan.py`
+Неделя решена → скилл `workout-publish`: `plan_events.json` с текстами карточек, `PLAN.md`, проверка текстов, превью и push после «go». Coach в календарь сам не пишет.
 
 ---
 
@@ -236,126 +232,14 @@ git pull --quiet
 
 При планировании недели учитывать тренд RPE из session_feedback.json — если субъективная нагрузка растёт быстрее объективной, снизить intensity или добавить recovery.
 
-### Push в Intervals.icu / Zwift
+### Календарь Intervals.icu и часы
 
-При создании или обновлении недельного плана → сгенерировать `data/plan_events.json` и предложить push.
-
-**Обязательно спросить** какие дни outdoor / какие indoor (Zwift) **И на каком велосипеде outdoor** (есть PM или нет). От этого зависит target:
-
-| Сценарий | category | target | Источник правды |
-|----------|----------|--------|-----------------|
-| Indoor (Zwift) | `WORKOUT` | `%FTP` | Quarq spider PM |
-| Outdoor шоссейник (с Quarq PM) | `WORKOUT` | `%FTP` (power primary, HR cross-check) | Quarq spider PM |
-| Outdoor gravel (no PM) | `WORKOUT` | `HR Z-зона` / `% LTHR` | HR monitor |
-
-**Default outdoor = power %FTP**, если в DOSSIER §2 Equipment / §7 Bike Selection не указано иное. HR-таргеты — только для байков без PM (gravel). НЕ применять «outdoor=HR» как общее правило — проверять DOSSIER на каждом плане.
-
-**Всегда `WORKOUT`** — `NOTE` ломает плановые weekly load/time в Intervals.icu.
-
-После генерации: "Пушить в Intervals.icu?" → при согласии `python scripts/push_plan.py`.
-
-### Синтаксис description (plan_events.json)
-
-**Формат шага:** `- {duration} {target} [cadence]`
-
-**Power (indoor И outdoor с PM):** `- 10m 62%`, `- 5m 99%`, `- 120m 65%`
-- НЕ использовать диапазоны `60-70%` — могут не парситься. Указывать конкретный % или использовать ramp: `- 5m 70-82%` (от→до)
-- Для outdoor с PM добавлять HR cross-check ожидание в PLAN.md (не в description) — flag если HR ↑ при power в норме
-
-**HR (только outdoor без PM, напр. gravel):** `- 120m Z2 HR`, `- 30m Z3 HR`, `- 60m 75-80% HR`, `- 20m 90% LTHR`
-- Диапазон `- 60m 80-86% LTHR` парсится и даёт duration/load. Одиночное `- 60m 76% LTHR` тоже
-- НЕ использовать абсолютные bpm (`128-143bpm`) — Intervals.icu их не парсит, тренировка создаётся без duration/load
-
-**Два гейта в одном шаге (power + HR) — работает.** Проверено эмпирически 12.08.2026.
-Порядок обязателен: **сначала мощность, потом пульс, потом каденс.**
-
-```
-- 10m 94% 96-101% LTHR 85-90rpm
-```
-→ `{"power": {"units":"%ftp","value":94}, "hr": {"units":"%lthr","start":96,"end":101}, "cadence": {...}}`
-
-| Форма | Результат |
-|---|---|
-| `- 10m 94% 96-101% LTHR` | ✅ power + hr `%lthr` (точный диапазон) |
-| `- 10m 94% Z4 HR` | ✅ power + hr `hr_zone` |
-| `- 10m 94% 96-101% LTHR 85-90rpm` | ✅ power + hr + cadence |
-| `- 10m 94% 154-162bpm` | ❌ bpm молча выброшен, остаётся только power |
-| `- 10m 154-162bpm 94%` | ❌ то же — порядок не спасает |
-
-**Абсолютные bpm не парсятся ни в каком положении.** Переводить в `% LTHR`
-(LTHR = 160 → 154 bpm = 96 %, 140 bpm = 87 %, 125 bpm = 78 %).
-
-**Когда ставить два гейта:** любая сессия на байке с PM, где ЧСС несёт отдельный смысл —
-MIT (ЧСС первична, ватты проверочные), Z2 (ватты первичны, ЧСС cross-check на жару
-и недовосстановление). Один гейт — только когда второй физически недоступен
-(gravel без PM → чистый пульс). **В `description` явно писать, какой из двух первичен
-при расхождении** — сам синтаксис этого не выражает.
-
-**Repeat-блоки:** ОБЯЗАТЕЛЬНО отделять пустыми строками
-```
-...\n\n4x\n- 10m 99%\n- 5m 58%\n\n...
-```
-Без пустых строк `4x` приклеивается к предыдущему шагу как суффикс.
-
-**Каденс (indoor):** `- 12m 85% 65-75rpm`, `- 10m 60% 85-90rpm`
-- Если в PLAN.md для блока указан целевой каденс — ОБЯЗАТЕЛЬНО перенести его в description через суффикс `rpm`. Без этого Zwift/Intervals.icu не покажет каденс-таргет
-- Recovery-блоки: каденс не указывать (свободный)
-
-**Именование (name):** должно точно отражать структуру repeat-блоков.
-- Считать фактическое количество повторений и длительности, НЕ округлять
-- Если блоки разной длительности → перечислить: `3x12+1x10`, НЕ `4x12`
-- Если все блоки одинаковые → кратко: `4x8`
-
-**Category:** всегда `WORKOUT` (не `NOTE`).
-
-### Блок «Зачем» (тренер, 07.12.2026)
-
-В каждой **ключевой сессии** (интервалы, темп, тест, длинный) и в **зале** — блок `**Зачем**`, у всех атлетов.
-Лёгкий бег, восстановительные и сайклинг — без него. Образец — неделя W50 в `athletes/alima/data/plan_events.json`.
-
-- 2–4 пункта через `•`: что развиваем, какой эффект ждём, источник
-- Источник: автор и год в скобках + ссылка `https://pubmed.ncbi.nlm.nih.gov/<PMID>/` отдельной строкой.
-  Только проверенный по аннотации (`efetch.fcgi?db=pubmed&id=...&rettype=abstract`) или из `context/*RESEARCH*.md`.
-  Нет проверенного — пункт без источника, не выдумывать. Тренерская методика — так и писать («методика Фрила, не исследование»)
-- Наблюдение (корреляция) помечать: «наблюдение, не эксперимент». Расходящиеся данные — не прятать, сказать тренеру в чате
-- Место: в беговой — после инструкций, перед шагами; в зале и голеностопе — в начале карточки
-- Числа в блоке должны быть в аннотации источника, не пересказ по памяти
-
-### Силовая в зале (type `WeightTraining`)
-
-**Всегда полная карточка**, образец — события `claude-plan-2026-11-24-gym` и `-26-gym` в `data/plan_events.json`.
-Атлет новичок в зале и читает карточку с телефона прямо в зале. Список названий упражнений — недостаточно.
-
-- Шапка: неделя блока, RIR словами («стоп, когда в запасе N чистых повторов»), когда идти (≥3 ч после вело)
-- Разминка по пунктам
-- Каждое упражнение: подходы × повторы, отдых, **стартовый вес в кг**, 2–4 подсказки по технике, **ссылка на видео** (MuscleWiki; URL проверять поиском, не угадывать; видео — на тот же снаряд, что в карточке: с гантелями → `dumbbell-…`, не вариант без веса)
-- Запасной вариант, если в зале может не быть тренажёра (манжета, блок с тросом). Оформлять одним блоком после основного упражнения: «**Если <чего> нет — вместо <упражнения> один из запасных вариантов (делаешь только один):**», дальше варианты через `•`, у каждого — что делать словами и ссылка. Голая ссылка или отдельный жирный заголовок читаются как ещё одно упражнение (атлет, 28.11)
-- **Писать словами, без сокращений:** «10 кг × 8» и «2 × 20 кг» атлет не понимает (28.11). Пиши «8 раз с гантелью 10 кг», «по гантели 20 кг в каждой руке»; разминочные подходы — отдельной фразой «сначала…, потом рабочие…». В начале карточки — строка «Как читать карточку»
-- Блок «После»: боль в суставе — стоп, записать веса, еда
-- `moving_time` 2700
-
-**Разметка — Intervals.icu рендерит описание как Markdown:** пустая строка между всеми строками;
-номера упражнений — жирным (`**1. ...**`), не голым `1.` (список перенумеровывается);
-подсказки через `•`; ни одной строки с `- ` (парсер может принять за шаг тренировки).
-
-**Та же сессия — на часы (Garmin Forerunner 965), всегда.** Структура зала дублируется в
-`data/gym_garmin.json` с тем же `external_id`, что у события в Intervals.icu. Формат — запись
-`claude-plan-2026-11-26-gym`:
-
-- упражнение — точное имя из каталога Garmin (`garminconnect.exercises.find("...")` в `.venv-garmin`);
-  точного аналога нет → ближайшее из каталога, настоящее название в `note`
-- `sets`, `reps` или `time_s`, `kg` (0 — пустой снаряд, без `kg` — вес тела), `rest_s`, `note` до ~80 знаков
-- разминочные подходы — отдельными записями со своим весом
-- на одну ногу или сторону: подходов вдвое больше (левая, правая по очереди), отдых вдвое меньше
-
-Порядок отправки: сначала `python scripts/push_plan.py`, потом
-`.venv-garmin/bin/python scripts/push_gym_garmin.py`. Intervals.icu сам кладёт зал в Garmin пустой
-тренировкой; второй скрипт снимает эту копию с календаря и ставит полноценную.
+Тексты карточек, синтаксис шагов, блок «Зачем», карточка зала и Garmin — в скилле `workout-publish` и его `reference/`. Здесь только что делать, там как записать.
 
 ---
 
 ## Правила вывода
 
-- В ответах в чате — без цитирований, без маркеров источников. Только данные и анализ. Исключение — блок «Зачем» в событиях календаря (см. выше)
+- В ответах в чате — без цитирований, без маркеров источников. Только данные и анализ. Исключение — блок «Зачем» в событиях календаря (`workout-publish`)
 - Всегда указывай ватты/мощность в планах и таблицах
 - Язык: русский
