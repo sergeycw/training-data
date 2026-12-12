@@ -35,6 +35,16 @@ Z2_CONTEXT_RE = re.compile(r"(Z2|пульс|ЧСС)[^\n.]{0,30}?\b(1[0-9]{2})\b|
 FEMALE_WORDS = re.compile(r"\b(взяла|сделала|бежала|устала|почувствовала|написала|смогла)\b", re.IGNORECASE)
 MALE_WORDS = re.compile(r"\b(взял|сделал|устал|почувствовал|написал|смог)\b", re.IGNORECASE)
 LONG_LINE = 140
+# Зал: упражнения по одному (style.md, 12.12.2026)
+GYM_PAIR_RE = re.compile(r"\*\*\s*\d+\s*[abабAB]\b|\b\d+[abабAB]\.|a/b|суперсет|по кругу", re.IGNORECASE)
+# Лёгкий день: только потолок по пульсу, темпу или ваттам (style.md, 12.12.2026)
+EASY_NAME_RE = re.compile(r"лёгк|легк|восстан|recovery|easy", re.IGNORECASE)
+EASY_RANGE_RES = [
+    re.compile(r"\b\d{2,3}\s*[-–]\s*\d{2,3}\s*Вт"),
+    re.compile(r"(пульс|ЧСС)[^\n.]{0,15}?\b\d{2,3}\s*[-–]\s*\d{2,3}\b", re.IGNORECASE),
+    re.compile(r"\d:\d\d\s*[-–]\s*\d:\d\d\s*(/км|на км|мин/км)|темп[^\n.]{0,15}?\d:\d\d\s*[-–]\s*\d:\d\d", re.IGNORECASE),
+]
+EASY_CAP_RE = re.compile(r"\bдо\s+\d|не выше|не быстрее|потолок", re.IGNORECASE)
 
 
 def paths(athlete, file_name):
@@ -84,6 +94,14 @@ def check_event(event, cfg):
             err("запись «N × M» без строки «Как читать карточку»")
         if any(l.startswith("- ") for l in prose):
             err("строка с «- » в зале: парсер примет её за шаг")
+        if GYM_PAIR_RE.search(text):
+            err("пары 1А/1Б, суперсет или круг в зале: упражнения по одному")
+
+    if EASY_NAME_RE.search(event.get("name", "")):
+        if any(rx.search(text) for rx in EASY_RANGE_RES):
+            err("диапазон на лёгком дне: только потолок («не выше», «до»), без нижней границы")
+        elif not EASY_CAP_RE.search(text):
+            warn("лёгкий день без потолка по пульсу, темпу или ваттам")
 
     # «Зачем»: один заголовок, в конце текста, не больше двух пунктов
     if re.search(r"ЗАЧЕМ|^Зачем:", text, re.MULTILINE):
