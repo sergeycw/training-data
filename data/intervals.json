@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:08:09.408684",
+  "generated_at": "2026-12-13T17:05:08.623082",
   "version": "3.85",
   "scan_hours": 168,
   "retention_days": 7,
@@ -1025,6 +1025,71 @@
           "zone": 1,
           "training_load": 0.124761805,
           "decoupling": 26.12957
+        }
+      ]
+    },
+    {
+      "activity_id": "i222001527",
+      "date": "2026-12-13",
+      "type": "VirtualRide",
+      "name": "Zwift - Z2 3:20",
+      "interval_summary": [
+        "1x 15m55s 173w",
+        "1x 2h33m 206w",
+        "1x 30m1s 220w",
+        "1x 5m46s 142w"
+      ],
+      "intervals": [
+        {
+          "type": "WORK",
+          "label": "955s@173w82rpm",
+          "duration_secs": 955,
+          "avg_power": 173,
+          "max_power": 304,
+          "avg_hr": 114,
+          "max_hr": 127,
+          "avg_cadence": 82.14873,
+          "zone": 2,
+          "training_load": 9.328914,
+          "decoupling": 5.448478
+        },
+        {
+          "type": "WORK",
+          "label": "9226s@206w89rpm",
+          "duration_secs": 9226,
+          "avg_power": 206,
+          "max_power": 664,
+          "avg_hr": 128,
+          "max_hr": 142,
+          "avg_cadence": 88.8225,
+          "zone": 2,
+          "training_load": 126.57802
+        },
+        {
+          "type": "WORK",
+          "label": "1801s@220w91rpm",
+          "duration_secs": 1801,
+          "avg_power": 220,
+          "max_power": 357,
+          "avg_hr": 142,
+          "max_hr": 150,
+          "avg_cadence": 91.093834,
+          "zone": 3,
+          "training_load": 30.081953,
+          "decoupling": 1.0267191
+        },
+        {
+          "type": "WORK",
+          "label": "346s@142w77rpm",
+          "duration_secs": 346,
+          "avg_power": 142,
+          "max_power": 307,
+          "avg_hr": 125,
+          "max_hr": 140,
+          "avg_cadence": 77.01734,
+          "zone": 1,
+          "training_load": 3.0671544,
+          "decoupling": -4.1529207
         }
       ]
     }
