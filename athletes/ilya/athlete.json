@@ -4,7 +4,7 @@
   "sport": "trail running",
   "goal": "нет своей цели: план дублирует план Алимы (муж, бегают вместе)",
   "plan_from": "alima",
-  "z2_max_hr": 161,
-  "note": "Intervals.icu: kapustaxvx. План: python3 scripts/copy_plan.py alima ilya, затем push_plan.py --athlete ilya. z2_max_hr — верх Z2 по его зонам Intervals, обновлять после теста",
+  "z2_max_hr": 157,
+  "note": "Intervals.icu: kapustaxvx. План: python3 scripts/copy_plan.py alima ilya, затем push_plan.py --athlete ilya. z2_max_hr — потолок пульса в лёгком и длинном. С 13.12.2026 тренер поставил 157; в зонах Intervals Z2 до 161, поэтому шаги длинной у него в % LTHR (157 из 180 = 87 %), а не Z2 HR",
   "gender": "m"
 }
