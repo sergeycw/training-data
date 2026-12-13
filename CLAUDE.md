@@ -48,6 +48,7 @@
 | `scripts/check_text.py` | Проверка текстов карточек в plan_events.json: кухня харнесса, капс, «Зачем», верх Z2 из athlete.json, род | `python3 scripts/check_text.py [--athlete alima]`, ERR блокирует push |
 | `scripts/garmin_login.py` | Разовый вход в Garmin Connect, токены в `~/.garminconnect` (вне репо) | `.venv-garmin/bin/python scripts/garmin_login.py`, пароль вводит атлет |
 | `scripts/push_gym_garmin.py` | Push `data/gym_garmin.json` → Garmin Connect: силовые с упражнениями на часы | `.venv-garmin/bin/python scripts/push_gym_garmin.py [--dry-run]`, после `push_plan.py` |
+| `scripts/quality_history.py` | Прошлые исполнения квалити по факту из Intervals: по `session_template` и направлению (VO2, порог), включая заезды без структуры | `python3 scripts/quality_history.py --template B4 [--direction vo2] [--athlete alima] [--before YYYY-MM-DD]`, обязательный шаг coach перед каждой квалити |
 | `scripts/sync_athlete.sh` | Снимок Intervals.icu для подопечного в `athletes/<имя>/data/` | `./scripts/sync_athlete.sh alima [--days 14]` |
 | `scripts/copy_plan.py` | Копия недели одного подопечного другому (свой верх Z2 в описаниях) | `python3 scripts/copy_plan.py alima ilya`, потом `push_plan.py --athlete ilya` |
 
