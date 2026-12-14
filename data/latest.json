@@ -16,7 +16,7 @@
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-12-13T17:05:08.803031",
+    "last_updated": "2026-12-14T05:58:09.210123",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.85"
@@ -28,19 +28,19 @@
     "signals": {
       "hrv": {
         "status": "green",
-        "value": 49.0,
-        "baseline_7d": 45.0,
-        "delta_pct": 8.9
+        "value": 46.0,
+        "baseline_7d": 45.6,
+        "delta_pct": 0.9
       },
       "rhr": {
         "status": "green",
-        "value": 44,
-        "baseline_7d": 43.4,
-        "delta_bpm": 0.6
+        "value": 43,
+        "baseline_7d": 43.1,
+        "delta_bpm": -0.1
       },
       "sleep": {
-        "status": "amber",
-        "hours": 6.84,
+        "status": "green",
+        "hours": 8.85,
         "quality": 2
       },
       "acwr": {
@@ -49,16 +49,16 @@
       },
       "ri": {
         "status": "green",
-        "value": 1.07
+        "value": 1.01
       },
       "tsb": {
         "status": "green",
-        "value": -14.8
+        "value": -3.8
       }
     },
     "signal_summary": {
-      "green": 5,
-      "amber": 1,
+      "green": 6,
+      "amber": 0,
       "red": 0,
       "unavailable": 0
     },
@@ -70,7 +70,7 @@
     },
     "race_week_defers": false,
     "modification": null,
-    "reason": "P3 green light. 5 green, 1 amber (threshold 3), 0 red.",
+    "reason": "P3 green light. 6 green, 0 amber (threshold 3), 0 red.",
     "alarm_refs": []
   },
   "history": {
@@ -108,10 +108,10 @@
   },
   "current_status": {
     "fitness": {
-      "ctl": 82.28,
-      "atl": 97.09,
-      "tsb": -14.81,
-      "ramp_rate": 1.28,
+      "ctl": 80.34,
+      "atl": 84.16,
+      "tsb": -3.82,
+      "ramp_rate": 1.25,
       "fitness_source": "From Intervals.icu API (reflects completed workouts)"
     },
     "thresholds": {
@@ -149,21 +149,21 @@
     },
     "current_metrics": {
       "weight_kg": 72.4,
-      "resting_hr": 44,
-      "hrv": 49.0,
+      "resting_hr": 43,
+      "hrv": 46.0,
       "sleep_quality": 2,
-      "sleep_hours": 6.84,
-      "sleep_formatted": "6h50m"
+      "sleep_hours": 8.85,
+      "sleep_formatted": "8h50m"
     }
   },
   "derived_metrics": {
-    "recovery_index": 1.07,
-    "hrv_baseline_7d": 45.0,
-    "rhr_baseline_7d": 43.4,
-    "hrv_baseline_28d": 43.9,
-    "rhr_baseline_28d": 44.6,
-    "latest_hrv": 49.0,
-    "latest_rhr": 44,
+    "recovery_index": 1.01,
+    "hrv_baseline_7d": 45.6,
+    "rhr_baseline_7d": 43.1,
+    "hrv_baseline_28d": 44.1,
+    "rhr_baseline_28d": 44.5,
+    "latest_hrv": 46.0,
+    "latest_rhr": 43,
     "acwr": 1.09,
     "acwr_interpretation": "optimal",
     "monotony": 1.6,
@@ -175,7 +175,7 @@
     "multi_sport_detected": true,
     "strain": 1050.0,
     "stress_tolerance": 6.6,
-    "load_recovery_ratio": 6.1,
+    "load_recovery_ratio": 6.5,
     "tss_7d_total": 656.0,
     "tss_28d_total": 2404.0,
     "zone_distribution_7d": {
@@ -313,12 +313,12 @@
           "weeks_available": 4
         },
         "stream_2": {
-          "planned_tss_delta": 2.41,
-          "hard_sessions_planned": 0,
+          "planned_tss_delta": 1.27,
+          "hard_sessions_planned": 1,
           "race_proximity": null,
-          "next_week_load": 1.27,
-          "plan_coverage_current_week": 0.2,
-          "plan_coverage_next_week": 1.6
+          "next_week_load": null,
+          "plan_coverage_current_week": 1.6,
+          "plan_coverage_next_week": 0.0
         },
         "data_quality": "good",
         "stream_agreement": null
@@ -353,7 +353,7 @@
     "p_max": 899,
     "power_model_source": "wellness.sportInfo",
     "vo2max": null,
-    "calculation_timestamp": "2026-12-13T17:05:08.622442",
+    "calculation_timestamp": "2026-12-14T05:58:09.209306",
     "data_quality": {
       "hrv_data_points": 7,
       "rhr_data_points": 7,
@@ -785,22 +785,6 @@
   ],
   "wellness_data": [
     {
-      "date": "2026-12-07",
-      "weight_kg": 71.599,
-      "resting_hr": 45,
-      "hrv_rmssd": 42.0,
-      "hrv_sdnn": null,
-      "sleep_hours": 8.01,
-      "sleep_formatted": "8h",
-      "sleep_quality": 2,
-      "sleep_score": 82.0,
-      "mental_energy": null,
-      "fatigue": null,
-      "soreness": null,
-      "avg_sleeping_hr": null,
-      "vo2max": null
-    },
-    {
       "date": "2026-12-08",
       "weight_kg": null,
       "resting_hr": 42,
@@ -895,20 +879,25 @@
       "soreness": null,
       "avg_sleeping_hr": null,
       "vo2max": null
+    },
+    {
+      "date": "2026-12-14",
+      "weight_kg": null,
+      "resting_hr": 43,
+      "hrv_rmssd": 46.0,
+      "hrv_sdnn": null,
+      "sleep_hours": 8.85,
+      "sleep_formatted": "8h50m",
+      "sleep_quality": 2,
+      "sleep_score": 87.0,
+      "mental_energy": null,
+      "fatigue": null,
+      "soreness": null,
+      "avg_sleeping_hr": null,
+      "vo2max": null
     }
   ],
   "planned_workouts": [
-    {
-      "id": 164874623,
-      "date": "2026-12-13",
-      "name": "\u0414\u043b\u0438\u043d\u043d\u0430\u044f Z2 3:20",
-      "type": "WORKOUT",
-      "planned_tss": 162,
-      "duration_hours": 3.33,
-      "duration_formatted": "3h20m",
-      "workout_summary": null,
-      "description": "session_template: AE-3. 3:20 \u2014 \u043d\u0430 20 \u043c\u0438\u043d \u0434\u043b\u0438\u043d\u043d\u0435\u0435 \u043f\u0440\u043e\u0448\u043b\u043e\u0439 (\u0430\u0442\u043b\u0435\u0442, 06.12: +1 \u0447 \u0432 \u043d\u0435\u0434\u0435\u043b\u044e). 06.12 \u0431\u044b\u043b\u043e 2:56 \u043f\u0440\u0438 decoupling 1.1 %.\nZ2 195-210 \u0412\u0442, \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 30 \u043c\u0438\u043d \u0432\u0435\u0440\u0445 Z2 215-220 \u0412\u0442. \u0427\u0421\u0421 \u043d\u0435 \u0432\u044b\u0448\u0435 132.\n\u0411\u0435\u0437 VO2 \u0438 \u0431\u0435\u0437 \u0432\u044b\u0435\u0437\u0434\u043e\u0432 \u043d\u0430 \u0440\u0435\u043a\u043e\u0440\u0434\u044b \u043f\u043e\u0434\u044a\u0451\u043c\u043e\u0432. \u041f\u0438\u0442\u0430\u043d\u0438\u0435 60-80 \u0433/\u0447 \u0443\u0433\u043b\u0435\u0432\u043e\u0434\u043e\u0432 \u0441 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0447\u0430\u0441\u0430.\n\u0417\u0430\u043b B \u0431\u044b\u043b \u0432 \u0447\u0435\u0442\u0432\u0435\u0440\u0433 \u0432\u0435\u0447\u0435\u0440\u043e\u043c, ~60 \u0447 \u043d\u0430\u0437\u0430\u0434. \u0412\u0435\u0440\u0445 Z2 \u0432 \u043a\u043e\u043d\u0446\u0435 \u0441\u043d\u044f\u0442\u044c, \u0435\u0441\u043b\u0438 \u0427\u0421\u0421 \u0437\u0430 135.\n\u041d\u0430 \u0445\u043e\u043b\u043e\u0434\u0435 \u0427\u0421\u0421 \u043d\u0438\u0436\u0435 \u043e\u0431\u044b\u0447\u043d\u043e\u0433\u043e \u2014 \u0432\u0430\u0442\u0442\u044b \u0440\u0430\u0434\u0438 \u043f\u0443\u043b\u044c\u0441\u0430 \u043d\u0435 \u043f\u043e\u0434\u043d\u0438\u043c\u0430\u0442\u044c.\n\u041f\u0440\u043e\u0441\u0442\u0443\u0434\u0430 (\u0430\u0442\u043b\u0435\u0442, 12.12): \u0443\u0442\u0440\u043e\u043c \u0445\u0443\u0436\u0435, \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430 \u0438\u043b\u0438 \u043b\u043e\u043c\u043e\u0442\u0430 \u2014 \u0434\u043b\u0438\u043d\u043d\u0443\u044e \u043d\u0435 \u0435\u0434\u0435\u043c, \u0432\u043c\u0435\u0441\u0442\u043e \u043d\u0435\u0451 Z2 1:00 \u0438\u043b\u0438 \u043e\u0442\u0434\u044b\u0445.\n\n- 15m 60% 85-95rpm\n\n- 145m 70% 70-81% LTHR 85-95rpm\n\n- 30m 75% 75-84% LTHR 85-95rpm\n\n- 10m 55%"
-    },
     {
       "id": 168064536,
       "date": "2026-12-15",
@@ -999,20 +988,20 @@
     }
   ],
   "workout_summary_stats": {
-    "attempted": 7,
+    "attempted": 6,
     "success": 1,
     "patternA": 1,
     "patternB": 0,
     "bail_no_workout_doc": 2,
-    "bail_no_match": 6
+    "bail_no_match": 5
   },
   "weekly_summary": {
     "total_training_hours": 12.75,
     "total_training_formatted": "12h45m",
     "total_tss": 656,
     "activities_count": 8,
-    "avg_hrv": 45.0,
-    "avg_resting_hr": 43.4
+    "avg_hrv": 45.6,
+    "avg_resting_hr": 43.1
   },
   "race_calendar": {
     "next_race": null,
