@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T09:02:47.473120",
+  "generated_at": "2026-12-20T19:40:39.279358",
   "version": "3.85",
   "scan_hours": 168,
   "retention_days": 7,
@@ -557,6 +557,25 @@
           "zone": 1,
           "training_load": 3.7305818,
           "decoupling": -21.569855
+        }
+      ]
+    },
+    {
+      "activity_id": "i225274021",
+      "date": "2026-12-20",
+      "type": "Ride",
+      "name": "Road Cycling",
+      "interval_summary": [
+        "1x 5h5m 120bpm"
+      ],
+      "intervals": [
+        {
+          "type": "WORK",
+          "label": "18329s@120bpm",
+          "duration_secs": 18329,
+          "avg_hr": 120,
+          "max_hr": 162,
+          "zone": 1
         }
       ]
     }
