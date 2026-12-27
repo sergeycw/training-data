@@ -16,7 +16,7 @@
   },
   "metadata": {
     "athlete_id": "REDACTED",
-    "last_updated": "2026-12-27T09:52:23.783220",
+    "last_updated": "2026-12-27T20:14:43.874055",
     "data_range_days": 7,
     "extended_range_days": 28,
     "version": "3.85"
@@ -349,7 +349,7 @@
     "p_max": 908,
     "power_model_source": "wellness.sportInfo",
     "vo2max": 64.0,
-    "calculation_timestamp": "2026-12-27T09:52:23.554534",
+    "calculation_timestamp": "2026-12-27T20:14:43.873193",
     "data_quality": {
       "hrv_data_points": 7,
       "rhr_data_points": 7,
@@ -393,8 +393,8 @@
       "efficiency_factor": 1.5984849,
       "hrrc": null,
       "elevation_m": 263.0,
-      "feel": null,
-      "rpe": null,
+      "feel": 2,
+      "rpe": 4,
       "zone_distribution": {
         "hr_zones": {
           "z1_time": 1621,
