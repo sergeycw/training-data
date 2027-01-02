@@ -1,28 +1,9 @@
 {
-  "generated_at": "2027-01-01T21:52:29.855652",
+  "generated_at": "2027-01-02T09:57:07.010476",
   "version": "3.85",
   "scan_hours": 168,
   "retention_days": 7,
   "activities": [
-    {
-      "activity_id": "i227543379",
-      "date": "2026-12-25",
-      "type": "Ride",
-      "name": "Road Cycling",
-      "interval_summary": [
-        "1x 1h37m 116bpm"
-      ],
-      "intervals": [
-        {
-          "type": "WORK",
-          "label": "5875s@116bpm",
-          "duration_secs": 5875,
-          "avg_hr": 116,
-          "max_hr": 148,
-          "zone": 1
-        }
-      ]
-    },
     {
       "activity_id": "i227967729",
       "date": "2026-12-26",
